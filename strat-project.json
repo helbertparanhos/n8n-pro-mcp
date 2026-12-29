@@ -4,7 +4,7 @@
   "type": "mcp-server",
   "description": "MCP server de gestão completa de instâncias n8n self-hosted (inclusive queue mode): workflows, execuções, tags, credenciais, variables, projects, users, auditoria de segurança, source control e monitoramento de saúde — 51 tools sobre a API pública v1.",
   "status": "stable",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "visibility": "public",
   "install": "npx -y n8n-pro-mcp",
   "homepage": "https://www.npmjs.com/package/n8n-pro-mcp",
@@ -27,8 +27,8 @@
     "queue-mode",
     "self-hosted"
   ],
-  "owner": "Helbert Paranhos / Strat Academy",
-  "updated": "2026-06-12",
+  "owner": "Helbert Paranhos",
+  "updated": "2026-12-29",
   "approval": {
     "target": "public",
     "status": "approved",
