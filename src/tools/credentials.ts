@@ -10,7 +10,7 @@ export const credentialTools: ToolDef[] = [
     schema: z.object({
       name: z.string().min(1).describe("Display name for the credential"),
       type: z.string().min(1).describe("Credential type name, e.g. 'slackApi', 'httpHeaderAuth'"),
-      data: z.record(z.unknown()).describe("Credential fields as required by the type's schema"),
+      data: z.record(z.string(), z.unknown()).describe("Credential fields as required by the type's schema"),
     }),
     handler: async (args, client) => {
       const credential = await client.request<N8nCredential>("POST", "/credentials", {

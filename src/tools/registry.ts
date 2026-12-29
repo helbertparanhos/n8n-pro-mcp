@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { zodToJsonSchema } from "zod-to-json-schema";
 import { McpError, ErrorCode } from "@modelcontextprotocol/sdk/types.js";
 import { N8nApiError, type N8nClient } from "../client.js";
 
@@ -41,7 +40,19 @@ export function toMcpTool(def: ToolDef): {
   return {
     name: def.name,
     description: def.description,
-    inputSchema: zodToJsonSchema(def.schema, { $refStrategy: "none" }) as Record<string, unknown>,
+    inputSchema: z.toJSONSchema(def.schema, {
+    target: "draft-7",
+    io: "input",
+    unrepresentable: "any",
+    // Zod 4 omits additionalProperties on plain objects in "input" mode; keep the explicit
+    // `false` so the model does not invent fields. .catchall/.passthrough objects stay open.
+    override: (ctx) => {
+      const zdef = (ctx.zodSchema as any)._zod?.def;
+      if (zdef?.type === "object" && zdef.catchall === undefined) {
+        ctx.jsonSchema.additionalProperties = false;
+      }
+    },
+  }) as Record<string, unknown>,
     ...(annotations ? { annotations } : {}),
   };
 }

@@ -137,8 +137,8 @@ export const executionTools: ToolDef[] = [
       .object({
         path: z.string().describe("Webhook path as configured in the Webhook node (without /webhook/ prefix)"),
         method: z.enum(["GET", "POST", "PUT", "DELETE"]).default("POST").describe("HTTP method the Webhook node expects"),
-        payload: z.record(z.unknown()).optional().describe("JSON body to send (POST/PUT/DELETE — not allowed with GET)"),
-        headers: z.record(z.string()).optional().describe("Extra HTTP headers (e.g. webhook auth)"),
+        payload: z.record(z.string(), z.unknown()).optional().describe("JSON body to send (POST/PUT/DELETE — not allowed with GET)"),
+        headers: z.record(z.string(), z.string()).optional().describe("Extra HTTP headers (e.g. webhook auth)"),
         test: z.boolean().default(false).describe("Call the test URL (/webhook-test/) instead of production"),
       })
       .refine((a) => a.method !== "GET" || a.payload === undefined, {

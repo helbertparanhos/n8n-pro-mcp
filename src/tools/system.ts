@@ -47,7 +47,7 @@ export const systemTools: ToolDef[] = [
     schema: z.object({
       force: z.boolean().default(false).describe("Discard local changes and force-pull"),
       variables: z
-        .record(z.string())
+        .record(z.string(), z.string())
         .optional()
         .describe("Values for variables defined in the repository"),
     }),

@@ -9,8 +9,8 @@ const workflowNodeSchema = z
     type: z.string().describe("Node type, e.g. n8n-nodes-base.httpRequest"),
     typeVersion: z.number().optional(),
     position: z.tuple([z.number(), z.number()]).optional(),
-    parameters: z.record(z.unknown()).optional(),
-    credentials: z.record(z.unknown()).optional(),
+    parameters: z.record(z.string(), z.unknown()).optional(),
+    credentials: z.record(z.string(), z.unknown()).optional(),
     disabled: z.boolean().optional(),
   })
   .passthrough();
@@ -19,10 +19,10 @@ const workflowBodySchema = z.object({
   name: z.string().describe("Workflow name"),
   nodes: z.array(workflowNodeSchema).describe("Workflow nodes"),
   connections: z
-    .record(z.unknown())
+    .record(z.string(), z.unknown())
     .describe('Connections object keyed by source node name, e.g. {"Webhook": {"main": [[{"node": "Set", "type": "main", "index": 0}]]}}'),
   settings: z
-    .record(z.unknown())
+    .record(z.string(), z.unknown())
     .optional()
     .describe("Workflow settings (executionOrder, errorWorkflow, timezone, ...)"),
 });
@@ -133,8 +133,8 @@ export const workflowTools: ToolDef[] = [
       id: z.string().describe("Workflow ID"),
       name: z.string().optional(),
       nodes: z.array(workflowNodeSchema).optional(),
-      connections: z.record(z.unknown()).optional(),
-      settings: z.record(z.unknown()).optional(),
+      connections: z.record(z.string(), z.unknown()).optional(),
+      settings: z.record(z.string(), z.unknown()).optional(),
       skipValidation: z.boolean().default(false).describe("Update even if offline validation finds errors"),
     }),
     handler: async (args, client) => {
@@ -334,8 +334,8 @@ export const workflowTools: ToolDef[] = [
       workflow: z
         .object({
           name: z.string().optional(),
-          nodes: z.array(z.record(z.unknown())).optional(),
-          connections: z.record(z.unknown()).optional(),
+          nodes: z.array(z.record(z.string(), z.unknown())).optional(),
+          connections: z.record(z.string(), z.unknown()).optional(),
         })
         .passthrough()
         .describe("The workflow JSON to validate"),

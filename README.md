@@ -17,10 +17,10 @@
 [![Claude Desktop](https://img.shields.io/badge/Claude%20Desktop-Compatible-D97706?style=flat-square)](https://claude.ai/download)
 
 [![Instagram](https://img.shields.io/badge/@helbertparanhos-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://www.instagram.com/helbertparanhos)
-[![YouTube](https://img.shields.io/badge/stratacademy-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@stratacademy)
+[![YouTube](https://img.shields.io/badge/@helbertparanhos-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@helbertparanhos)
 [![LinkedIn](https://img.shields.io/badge/helbert--paranhos-0077B5?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/helbert-paranhos/)
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-FFDD00?style=flat-square&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/helbertparanhos)
-[![Strat Academy](https://img.shields.io/badge/Strat%20Academy-8B5CF6?style=flat-square)](https://stratacademy.com.br)
+[![Website](https://img.shields.io/badge/helbertparanhos.com.br-111827?style=flat-square)](https://helbertparanhos.com.br)
 
 `n8n-pro-mcp` connects Claude Code, Claude Desktop, Cursor or any MCP client to your n8n instance via the official [n8n public API v1](https://docs.n8n.io/api/), with automatic cursor pagination, exponential-backoff retry on reads (writes and webhook calls are never retried, so side effects can't duplicate), and offline workflow validation that catches the classic n8n mistakes (malformed `{{ }}` expressions, webhook data accessed without `.body`, Code nodes missing `return [{json: {...}}]`) **before** they reach your instance.
 
@@ -193,15 +193,15 @@ CI (GitHub Actions) runs build, tests and `npm audit` on every push and PR.
 
 ## 👤 Author
 
-Created by **[Helbert Paranhos](https://github.com/helbertparanhos)** at **[Strat Academy](https://stratacademy.com.br)**.
+Created by **[Helbert Paranhos](https://github.com/helbertparanhos)** — [helbertparanhos.com.br](https://helbertparanhos.com.br).
 
 [![Instagram](https://img.shields.io/badge/@helbertparanhos-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/helbertparanhos)
-[![YouTube](https://img.shields.io/badge/stratacademy-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@stratacademy)
+[![YouTube](https://img.shields.io/badge/@helbertparanhos-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@helbertparanhos)
 [![LinkedIn](https://img.shields.io/badge/helbert--paranhos-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/helbert-paranhos/)
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/helbertparanhos)
 
-If this project helped you, consider starring ⭐ the repository and following **[Strat Academy](https://stratacademy.com.br)** for more AI automation tooling.
+If this project helped you, consider starring ⭐ the repository and following [Helbert Paranhos](https://www.youtube.com/@helbertparanhos) for more AI automation tooling.
 
 ## 📄 License
 
-MIT © [Helbert Paranhos](https://github.com/helbertparanhos) / [Strat Academy](https://stratacademy.com.br) — see [LICENSE](LICENSE).
+MIT © [Helbert Paranhos](https://github.com/helbertparanhos) — see [LICENSE](LICENSE).
